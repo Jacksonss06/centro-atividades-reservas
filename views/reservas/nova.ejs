@@ -1,0 +1,36 @@
+<%- include('../partials/cabecalho') %>
+<h2 class="mb-4">Realização de Reserva</h2>
+<p><strong><%= equipamento.nome %></strong></p>
+<p><strong>Categoria:</strong> <%= equipamento.categoria %></p>
+<p><strong>Disponibilidade:</strong> <%= equipamento.quantidade_disponivel %></p>
+<hr>
+<% if (equipamento.quantidade_disponivel <= 0) { %>
+  <p>Equipamento indisponível para reserva.</p>
+  <a class="btn btn-secondary" href="/">← Voltar</a>
+<% } else { %>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label" for="data">Data de uso</label>
+      <input class="form-control" id="data" name="data_uso" type="date" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="periodo">Período</label>
+      <select class="form-select" id="periodo" name="periodo" required>
+        <option value="MANHA">Manhã</option><option value="TARDE">Tarde</option><option value="NOITE">Noite</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="quantidade">Quantidade</label>
+      <input class="form-control" id="quantidade" name="quantidade" type="number" min="1" max="<%= equipamento.quantidade_disponivel %>" value="1" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="espaco">Espaço</label>
+      <select class="form-select" id="espaco" name="espaco_id" required>
+        <% espacos.forEach((espaco) => { %><option value="<%= espaco.id %>"><%= espaco.nome %> — <%= espaco.localizacao %></option><% }) %>
+      </select>
+    </div>
+    <a class="btn btn-secondary" href="/">← Voltar</a>
+    <button class="btn btn-success" type="submit">☑ Confirmar reserva</button>
+  </form>
+<% } %>
+<%- include('../partials/rodape') %>

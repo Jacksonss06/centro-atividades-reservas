@@ -1,0 +1,12 @@
+<%- include('../partials/cabecalho') %>
+<h2 class="mb-4">Resultados para "<%= termo %>"</h2>
+<% if (!equipamentos.length) { %>
+  <div class="alert alert-info">Nenhum equipamento encontrado para esta pesquisa.</div>
+<% } else { %>
+  <div class="row g-3">
+    <% equipamentos.forEach((equipamento) => { %>
+      <%- include('../partials/card', { equipamento }) %>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/rodape') %>

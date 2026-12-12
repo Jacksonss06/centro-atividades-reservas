@@ -1,0 +1,22 @@
+{
+  "name": "centro-atividades-reservas",
+  "version": "1.0.0",
+  "description": "Avaliação prática de bancos de dados - reservas de equipamentos",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.8",
+    "dotenv": "17.2.3",
+    "ejs": "3.1.10",
+    "express": "5.2.1",
+    "mongoose": "9.13.4",
+    "mysql2": "3.26.6",
+    "sequelize": "6.37.8"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11"
+  }
+}

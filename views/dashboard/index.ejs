@@ -1,0 +1,12 @@
+<%- include('../partials/cabecalho') %>
+<h2 class="mb-4">Dashboard de Equipamentos</h2>
+<p><strong>Quantidade total de equipamentos:</strong> <%= dados.total %></p>
+<p><strong>Equipamentos indisponíveis:</strong> <%= dados.indisponiveis %></p>
+<p><strong>Equipamentos com baixa disponibilidade:</strong> <%= dados.baixaDisponibilidade %></p>
+<p><strong>Equipamentos com 3 ou mais unidades disponíveis:</strong> <%= dados.disponiveis %></p>
+<p><strong>Equipamentos de áudio:</strong> <%= dados.audio %></p>
+<p><strong>Equipamentos de vídeo:</strong> <%= dados.video %></p>
+<p><strong>Equipamentos de informática:</strong> <%= dados.informatica %></p>
+<hr>
+<a class="btn btn-secondary" href="/">← Voltar</a>
+<%- include('../partials/rodape') %>

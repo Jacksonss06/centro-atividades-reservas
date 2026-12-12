@@ -1,0 +1,12 @@
+<%- include('../partials/cabecalho') %>
+<h2 class="mb-4">Alteração de Quantidade Disponível</h2>
+<p><strong>Equipamento:</strong> <%= equipamento.nome %></p>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label" for="quantidade">Quantidade disponível</label>
+    <input class="form-control" id="quantidade" name="quantidade_disponivel" type="number" min="0" value="<%= equipamento.quantidade_disponivel %>" required>
+  </div>
+  <a class="btn btn-secondary" href="/equipamentos/<%= equipamento._id %>">← Voltar</a>
+  <button class="btn btn-primary" type="submit">▣ Salvar</button>
+</form>
+<%- include('../partials/rodape') %>

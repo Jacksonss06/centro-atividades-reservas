@@ -1,0 +1,11 @@
+<%- include('../partials/cabecalho') %>
+<h2 class="mb-4">Reserva Realizada</h2>
+<p>Reserva registrada com sucesso para <%= reserva.Participante.nome %>.</p>
+<p><strong>Equipamento:</strong> <%= equipamento.nome %></p>
+<p><strong>Espaço:</strong> <%= reserva.Espaco.nome %></p>
+<p><strong>Data de uso:</strong> <%= new Date(reserva.data_uso + 'T00:00:00').toLocaleDateString('pt-BR') %></p>
+<p><strong>Período:</strong> <%= reserva.periodo %></p>
+<p><strong>Quantidade:</strong> <%= reserva.quantidade %></p>
+<p><strong>Status:</strong> <%= reserva.status %></p>
+<a class="btn btn-secondary" href="/">← Voltar</a>
+<%- include('../partials/rodape') %>

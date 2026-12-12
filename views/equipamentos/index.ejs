@@ -1,0 +1,11 @@
+<%- include('../partials/cabecalho') %>
+<% if (!equipamentos.length) { %>
+  <p class="fst-italic fw-semibold">Nenhum equipamento cadastrado.</p>
+<% } else { %>
+  <div class="row g-3">
+    <% equipamentos.forEach((equipamento) => { %>
+      <%- include('../partials/card', { equipamento }) %>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/rodape') %>

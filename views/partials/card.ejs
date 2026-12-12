@@ -1,0 +1,13 @@
+<div class="col-md-6 col-lg-4">
+  <div class="card h-100">
+    <div class="card-body">
+      <h5 class="card-title"><%= equipamento.nome %></h5>
+      <p class="card-text mb-2">Categoria: <%= equipamento.categoria %></p>
+      <p class="card-text">Disponíveis: <%= equipamento.quantidade_disponivel %></p>
+    </div>
+    <div class="card-footer d-flex justify-content-end gap-2">
+      <a class="btn btn-sm btn-light" href="/equipamentos/<%= equipamento._id %>">ⓘ Detalhes</a>
+      <a class="btn btn-sm btn-success" href="/reservas/nova/<%= equipamento._id %>">▣ Reservar</a>
+    </div>
+  </div>
+</div>

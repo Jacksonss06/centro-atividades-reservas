@@ -1,0 +1,43 @@
+<%- include('../partials/cabecalho') %>
+<h2 class="mb-4">Gerenciamento de Reservas</h2>
+<% if (!reservas.length) { %>
+  <p>Não há reservas cadastradas.</p>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Data da reserva</th><th>Participante</th><th>Espaço</th><th>Equipamento</th><th>Data de uso</th><th>Período</th><th>Quantidade</th><th>Status</th><th>Última atualização</th><th>Ações</th></tr></thead>
+      <tbody>
+      <% reservas.forEach((reserva) => { %>
+        <tr>
+          <td><%= reserva.criado_em.toLocaleDateString('pt-BR') %></td>
+          <td><%= reserva.Participante.nome %></td>
+          <td><%= reserva.Espaco.nome %></td>
+          <td><%= nomes.get(reserva.equipamento_mongodb_id) || 'Não encontrado' %></td>
+          <td><%= new Date(reserva.data_uso + 'T00:00:00').toLocaleDateString('pt-BR') %></td>
+          <td><%= reserva.periodo %></td><td><%= reserva.quantidade %></td><td><%= reserva.status %></td>
+          <td><%= reserva.atualizado_em.toLocaleDateString('pt-BR') %></td>
+          <td>
+            <form action="/reservas/<%= reserva.id %>/status" method="post" class="d-grid gap-1">
+              <button class="btn btn-warning btn-sm" name="status" value="PENDENTE">Pendente</button>
+              <button class="btn btn-success btn-sm" name="status" value="CONFIRMADA">Confirmar</button>
+              <button class="btn btn-danger btn-sm" name="status" value="CANCELADA">Cancelar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<h3 class="mt-4">Reservas por Espaço</h3>
+<table class="table">
+  <thead><tr><th>Espaço</th><th>Quantidade de reservas</th></tr></thead>
+  <tbody>
+    <% espacos.forEach((espaco) => { %>
+      <tr><td><%= espaco.nome %></td><td><%= totaisPorEspaco.get(espaco.id) || 0 %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+<a class="btn btn-secondary" href="/">← Voltar</a>
+<%- include('../partials/rodape') %>
